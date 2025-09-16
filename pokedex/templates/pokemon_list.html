@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon List</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">Pokémon List</h1>
+        <form method="get" class="mb-4">
+            <div class="input-group">
+                <input type="text" name="search" class="form-control" placeholder="Search Pokémon by name..." value="{{ request.GET.search }}">
+                <button class="btn btn-primary" type="submit">Add</button>
+            </div>
+        </form>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Height</th>
+                    <th>Weight</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pokemon in pokemons %}
+                    <tr>
+                        <td>{{ pokemon.id }}</td>
+                        <td>{{ pokemon.name }}</td>
+                        <td>{{ pokemon.types }}</td>
+                        <td>{{ pokemon.height }}</td>
+                        <td>{{ pokemon.weight }}</td>
+                        <td>
+                            <a href="{% url 'pokemon_detail' pokemon.pk %}" class="btn btn-info btn-sm">View</a>
+                            <a href="{% url 'pokemon_update' pokemon.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{% url 'pokemon_delete' pokemon.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">No Pokémon found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{% url 'pokemon_create' %}" class="btn btn-success">Add New Pokémon</a>
+        <a href="{% url 'move_list' %}" class="btn btn-success">Go To Move List</a>
+    </div>
+</body>
+</html>
